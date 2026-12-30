@@ -35,5 +35,5 @@ bunna-coffee/
 
 ## Live Deployment
 
-- GitHub Pages: `https://hend-abdo.github.io/bunna-roastery/`
+- GitHub Pages: `https://hend-abdo.github.io/bun-roastery/`
 - Netlify: import the repository and `netlify.toml` handles publishing, caching, and security headers automatically.
