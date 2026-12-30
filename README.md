@@ -1,4 +1,4 @@
-# BUNNA Roastery
+# BUN Roastery
 
 A responsive, bilingual (Arabic RTL / English LTR) specialty coffee roastery website built with semantic HTML5, modern CSS custom properties, and zero-dependency Vanilla JavaScript. Ready for GitHub Pages and Netlify.
 

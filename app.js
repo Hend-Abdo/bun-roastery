@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BUNNA ROASTERY
+   BUN ROASTERY
    Client-side state, i18n, cinematic hero reel, brew lab, and bag drawer
    ========================================================================== */
 
@@ -7,8 +7,8 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    lang: "bunna_lang_v2",
-    cart: "bunna_cart_v2",
+    lang: "bun_lang_v1",
+    cart: "bun_cart_v1",
   };
 
   const FREE_SHIPPING_THRESHOLD = 650;
@@ -68,7 +68,7 @@
       newsPlaceholder: "البريد الإلكتروني",
       newsBtn: "اشتراك",
       newsError: "يرجى إدخال بريد إلكتروني صحيح.",
-      newsSuccess: "تم اشتراكك بنجاح. كود الخصم التجريبي: BUNNA15",
+      newsSuccess: "تم اشتراكك بنجاح. كود الخصم التجريبي: BUN15",
       footerDesc: "محمصة قهوة مختصة في المعادي والزمالك، القاهرة.",
       footerLinksTitle: "روابط",
       footerHoursTitle: "الزيارة",
@@ -97,7 +97,7 @@
       sizeLarge: "حجم كبير",
     },
     en: {
-      brandName: "BUNNA",
+      brandName: "BUN",
       navMenu: "Shop",
       navStory: "Story",
       navBrew: "Brew",
@@ -147,7 +147,7 @@
       newsPlaceholder: "Email address",
       newsBtn: "Join",
       newsError: "Please enter a valid email address.",
-      newsSuccess: "Subscribed. Demo discount code: BUNNA15",
+      newsSuccess: "Subscribed. Demo discount code: BUN15",
       footerDesc: "Specialty coffee roastery in Maadi and Zamalek, Cairo.",
       footerLinksTitle: "Explore",
       footerHoursTitle: "Visit",
@@ -241,7 +241,7 @@
       image: "assets/espresso.jpg",
       origin: "House Blend",
       process: "9 Bar",
-      name: { ar: "دبل إسبريسو بن", en: "Bunna Double Espresso" },
+      name: { ar: "دبل إسبريسو بن", en: "Bun Double Espresso" },
       notes: { ar: "بندق محمص، شوكولاتة داكنة، قوام مخملي", en: "Toasted hazelnut, dark cocoa, syrupy body" },
       configurable: "cup",
     },
@@ -424,7 +424,7 @@
     if (!slides.length || !dotsWrap) return;
 
     // Optional drop-in real MP4 support: set HERO_VIDEO_URL once assets/hero-film.mp4 is added
-    if (videoEl && HERO_VIDEO_URL && !window.__BUNNA_ARTIFACT__) {
+    if (videoEl && HERO_VIDEO_URL && !window.__BUN_ARTIFACT__) {
       videoEl.src = HERO_VIDEO_URL;
       videoEl.addEventListener("canplay", () => {
         videoEl.classList.add("ready");
