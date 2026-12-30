@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بُنّة | محمصة قهوة مختصة في القاهرة — BUNNA Roastery</title>
+  <title>بُنّة | محمصة قهوة مختصة في القاهرة</title>
   <meta
     name="description"
-    content="بُنّة محمصة قهوة مختصة في القاهرة. محاصيل أحادية المصدر محمصة أسبوعياً بدفعات صغيرة، دليل تحضير تفاعلي، وخدمة توصيل طازجة."
+    content="بُنّة محمصة قهوة مختصة في المعادي والزمالك، القاهرة. تحميص أسبوعي طازج لمحاصيل أحادية المصدر، ودليل تحضير تفاعلي."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -19,130 +19,139 @@
 <body>
   <!-- Header -->
   <header class="site-header" id="siteHeader">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Bunna Roastery Home">
-        <span class="brand-mark" aria-hidden="true">ب</span>
-        <span class="brand-name" data-i18n="brandName">بُنّة</span>
-        <span class="brand-sub">Roastery</span>
-      </a>
+    <div class="wrap nav-bar">
+      <button type="button" class="mobile-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#story" data-i18n="navStory">حكايتنا</a></li>
-          <li><a href="#menu" data-i18n="navMenu">القائمة</a></li>
-          <li><a href="#brew" data-i18n="navBrew">دليل التحضير</a></li>
-          <li><a href="#newsletter" data-i18n="navNewsletter">النشرة</a></li>
+          <li><a href="#menu" data-i18n="navMenu">المحاصيل</a></li>
+          <li><a href="#story" data-i18n="navStory">الحكاية</a></li>
+          <li><a href="#brew" data-i18n="navBrew">التحضير</a></li>
         </ul>
       </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
-        <button type="button" class="cart-trigger" id="cartOpenBtn" aria-label="Open shopping bag">
-          <span class="cart-label" data-i18n="cart">السلة</span>
-          <span class="cart-badge" id="cartBadge">0</span>
-        </button>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
+      <a href="#top" class="brand-wordmark" aria-label="Bunna Home">
+        <span class="brand-ar" data-i18n="brandName">بُنّة</span>
+        <span class="brand-sub">Cairo Roastery</span>
+      </a>
+
+      <div class="nav-utils">
+        <button type="button" class="lang-switch" id="langToggle" aria-label="Switch language">EN</button>
+        <button type="button" class="bag-btn" id="cartOpenBtn" aria-label="Open bag">
+          <span class="bag-label" data-i18n="cart">الحقيبة</span>
+          <span class="bag-count" id="cartBadge">0</span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <img src="assets/hero.jpg" alt="صب الماء الساخن لتحضير قهوة V60 مختصة" class="hero-media" />
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-content">
-          <p class="hero-kicker" data-i18n="heroKicker">محمصة قهوة مختصة — القاهرة</p>
-          <h1 data-i18n="heroTitle">تحميص يومي يليق بأول فنجان في يومك</h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            نختار محاصيل أحادية المصدر من مزارع إثيوبيا وكولومبيا واليمن، ونحمصها على دفعات صغيرة كل أسبوع عشان توصلك طازة بنكهتها الكاملة.
-          </p>
-          <div class="hero-actions">
-            <a href="#menu" class="btn btn-primary" data-i18n="heroCtaPrimary">تصفّح المحاصيل والمشروبات</a>
-            <a href="#brew" class="btn btn-outline-light" data-i18n="heroCtaSecondary">احسب وصفة التحضير</a>
-          </div>
-          <div class="hero-meta">
-            <div class="hero-stat">
-              <strong>14+</strong>
-              <span data-i18n="statOrigins">مزارع معتمدة</span>
-            </div>
-            <div class="hero-stat">
-              <strong>48h</strong>
-              <span data-i18n="statFresh">تحميص طازج أسبوعياً</span>
-            </div>
-            <div class="hero-stat">
-              <strong>87.5</strong>
-              <span data-i18n="statScore">متوسط تقييم SCA</span>
-            </div>
-          </div>
+    <!-- Full-Viewport Cinematic Hero -->
+    <section class="hero" id="heroSection">
+      <div class="hero-stage" aria-hidden="true">
+        <!-- Optional real MP4 film background: drop assets/hero-film.mp4 in repo to auto-activate -->
+        <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/espresso.jpg"></video>
+
+        <div class="reel-slide active" data-pan="normal">
+          <img src="assets/espresso.jpg" alt="" />
+        </div>
+        <div class="reel-slide" data-pan="alt">
+          <img src="assets/hero.jpg" alt="" />
+        </div>
+        <div class="reel-slide" data-pan="normal">
+          <img src="assets/bar.jpg" alt="" />
+        </div>
+        <div class="reel-slide" data-pan="alt">
+          <img src="assets/roaster.jpg" alt="" />
         </div>
       </div>
-    </section>
 
-    <!-- Story Section -->
-    <section class="section" id="story">
-      <div class="container story-grid">
-        <div class="story-media">
-          <img src="assets/roaster.jpg" alt="محمصة بن نحاسية تصب حبوب القهوة المحمصة الطازجة" loading="lazy" />
-        </div>
-        <div>
-          <span class="section-label" data-i18n="storyLabel">حكايتنا وحرفتنا</span>
-          <h2 class="section-title" data-i18n="storyTitle">من أول حبة خضراء لحد آخر رشفة</h2>
-          <p class="section-desc" data-i18n="storyDesc">
-            في بُنّة، مش بس بنبيع قهوة — بنوثّق رحلة كل محصول ونختبر منحنى التحميص لكل دفعة قبل ما نقدمها لك.
-          </p>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-          <div class="story-points">
-            <div class="story-point">
-              <span class="story-num">01</span>
-              <div>
-                <h3 data-i18n="storyP1Title">شراء مباشر من المزارع</h3>
-                <p data-i18n="storyP1Desc">بنشتغل مع مزارع صغيرة بتركز على الجودة والمعالجة النظيفة والتجارة العادلة.</p>
-              </div>
-            </div>
-            <div class="story-point">
-              <span class="story-num">02</span>
-              <div>
-                <h3 data-i18n="storyP2Title">تحميص بدفعات صغيرة</h3>
-                <p data-i18n="storyP2Desc">كل طلب بيتحمص قبل الشحن بحد أقصى 48 ساعة عشان يحتفظ بالزيوت العطرية.</p>
-              </div>
-            </div>
-            <div class="story-point">
-              <span class="story-num">03</span>
-              <div>
-                <h3 data-i18n="storyP3Title">طحن مخصص لطريقة تحضيرك</h3>
-                <p data-i18n="storyP3Desc">سواء حبوب كاملة، إسبريسو، V60، أو كنكة تركي — بنطحنها بدرجة الدقة المناسبة.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Menu Section -->
-    <section class="section section-muted" id="menu">
-      <div class="container">
-        <div class="section-head">
+      <div class="wrap hero-body">
+        <div class="hero-grid">
           <div>
-            <span class="section-label" data-i18n="menuLabel">القائمة المختارة</span>
-            <h2 class="section-title" data-i18n="menuTitle">محاصيل ومشروبات بُنّة</h2>
-            <p class="section-desc" data-i18n="menuDesc">
-              اختار بين حبوب القهوة المختصة أو مشروباتنا اليومية، واضبط درجة الطحن والوزن قبل ما تضيف للسلة.
-            </p>
+            <p class="hero-location" data-i18n="heroLocation">المعادي والزمالك، القاهرة</p>
+            <h1 data-i18n="heroTitle">قهوة محمصة بهدوء، لتفاصيل صباحك</h1>
+            <div class="hero-actions">
+              <a href="#menu" class="cta-solid" data-i18n="heroCtaPrimary">تصفح المحاصيل</a>
+              <a href="#brew" class="cta-link" data-i18n="heroCtaSecondary">دليل التحضير</a>
+            </div>
           </div>
-          <div class="filter-bar" role="group" aria-label="Filter menu items">
+
+          <div class="hero-side">
+            <p class="hero-caption" id="reelCaption" data-i18n="heroLead">
+              محاصيل موسمية أحادية المصدر من إثيوبيا وكولومبيا واليمن، نحمصها أسبوعياً على دفعات صغيرة.
+            </p>
+            <div class="reel-controls">
+              <div class="reel-dots" id="reelDots" aria-label="Hero film chapters"></div>
+              <button type="button" class="reel-pause" id="reelPauseBtn" aria-label="Pause film">PAUSE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story & Space -->
+    <section class="section" id="story">
+      <div class="wrap">
+        <div class="manifesto-top">
+          <div>
+            <p class="eyebrow" data-i18n="storyLabel">الحكاية</p>
+            <h2 class="section-heading" data-i18n="storyTitle">مساحة هادئة لفنجان متوازن</h2>
+          </div>
+          <p class="manifesto-lead" data-i18n="storyDesc">
+            نختار كل محصول من مزرعته مباشرة، ونجرب منحنى التحميص حتى نصل إلى أوضح نكهة طبيعية في الحبة قبل ما توصلك بأيام قليلة من التحميص.
+          </p>
+        </div>
+
+        <div class="gallery-pair">
+          <div class="gallery-frame">
+            <img src="assets/bar.jpg" alt="بار القهوة المختصة في بُنّة بإضاءة الصباح" loading="lazy" />
+          </div>
+          <div class="gallery-frame tall">
+            <img src="assets/roaster.jpg" alt="تحميص حبوب القهوة الطازجة في المحمصة النحاسية" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="story-metrics">
+          <div class="story-metric">
+            <h3 data-i18n="storyP1Title">مصادر مباشرة وموسمية</h3>
+            <p data-i18n="storyP1Desc">تعاون مستمر مع 14 مزرعة صغيرة في شرق أفريقيا وأمريكا اللاتينية واليمن.</p>
+          </div>
+          <div class="story-metric">
+            <h3 data-i18n="storyP2Title">تحميص أسبوعي طازج</h3>
+            <p data-i18n="storyP2Desc">يشحن كل طلب خلال 48 ساعة من التحميص للحفاظ على العطر والنكهة.</p>
+          </div>
+          <div class="story-metric">
+            <h3 data-i18n="storyP3Title">طحن دقيق لعدتك</h3>
+            <p data-i18n="storyP3Desc">حبوب كاملة أو مطحونة بدقة للإسبريسو والتقطير اليدوي والقهوة التركية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="section section-alt" id="menu">
+      <div class="wrap">
+        <div class="catalog-head">
+          <div>
+            <p class="eyebrow" data-i18n="menuLabel">القائمة</p>
+            <h2 class="section-heading" data-i18n="menuTitle">محاصيل ومشروبات اليوم</h2>
+          </div>
+
+          <div class="filter-tabs" role="group" aria-label="Filter menu items">
             <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
             <button type="button" class="filter-btn" data-filter="beans" data-i18n="filterBeans">حبوب محمصة</button>
             <button type="button" class="filter-btn" data-filter="espresso" data-i18n="filterEspresso">إسبريسو</button>
-            <button type="button" class="filter-btn" data-filter="filter" data-i18n="filterFilter">تقطير V60</button>
-            <button type="button" class="filter-btn" data-filter="cold" data-i18n="filterCold">قهوة باردة</button>
+            <button type="button" class="filter-btn" data-filter="filter" data-i18n="filterFilter">تقطير</button>
+            <button type="button" class="filter-btn" data-filter="cold" data-i18n="filterCold">بارد</button>
           </div>
         </div>
 
@@ -150,27 +159,23 @@
       </div>
     </section>
 
-    <!-- Brew Guide Section -->
+    <!-- Brew Guide -->
     <section class="section" id="brew">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-label" data-i18n="brewLabel">تفاعل معنا</span>
-            <h2 class="section-title" data-i18n="brewTitle">حاسبة ومؤقّت التحضير</h2>
-            <p class="section-desc" data-i18n="brewDesc">
-              اختار طريقتك المفضلة وعدد الأكواب، وهنحسب لك الوزن والمية ودرجة الحرارة بالمللي مع مؤقّت حي.
-            </p>
-          </div>
-        </div>
-
+      <div class="wrap">
         <div class="brew-layout">
-          <div class="brew-panel">
-            <div class="method-tabs" id="methodTabs"></div>
+          <div>
+            <p class="eyebrow" data-i18n="brewLabel">مختبر التحضير</p>
+            <h2 class="section-heading" data-i18n="brewTitle">حاسبة ومؤقّت الوصفة</h2>
+            <p class="section-copy" data-i18n="brewDesc">
+              اختار طريقة التحضير وعدد الأكواب، وسنحسب لك الكميات المضبوطة مع مؤقت حي خطوة بخطوة.
+            </p>
 
-            <div class="cups-control">
-              <div class="cups-label">
+            <div class="method-tabs" id="methodTabs" style="margin-top: 32px;"></div>
+
+            <div class="cups-row">
+              <div>
                 <strong data-i18n="cupsTitle">عدد الأكواب</strong>
-                <span data-i18n="cupsSub">كوب قياسي ~250 مل</span>
+                <span data-i18n="cupsSub">كوب قياسي 250 مل تقريباً</span>
               </div>
               <div class="stepper">
                 <button type="button" id="cupsMinus" aria-label="Decrease cups">−</button>
@@ -179,52 +184,54 @@
               </div>
             </div>
 
-            <div class="recipe-metrics">
-              <div class="metric-box">
-                <small data-i18n="metricCoffee">وزن القهوة</small>
+            <div class="metrics-grid">
+              <div class="metric-cell">
+                <small data-i18n="metricCoffee">القهوة</small>
                 <strong id="metricCoffee">30 g</strong>
               </div>
-              <div class="metric-box">
-                <small data-i18n="metricWater">كمية الماء</small>
+              <div class="metric-cell">
+                <small data-i18n="metricWater">الماء</small>
                 <strong id="metricWater">500 ml</strong>
               </div>
-              <div class="metric-box">
-                <small data-i18n="metricTemp">درجة الحرارة</small>
+              <div class="metric-cell">
+                <small data-i18n="metricTemp">الحرارة</small>
                 <strong id="metricTemp">93°C</strong>
               </div>
-              <div class="metric-box">
+              <div class="metric-cell">
                 <small data-i18n="metricRatio">النسبة</small>
-                <strong id="metricRatio">1 : 16.5</strong>
+                <strong id="metricRatio">1:16.5</strong>
               </div>
             </div>
 
-            <div class="timer-row">
-              <span class="timer-display" id="timerDisplay">03:00</span>
-              <div class="timer-controls">
-                <button type="button" class="timer-btn timer-btn-start" id="timerStartBtn" data-i18n="timerStart">ابدأ</button>
-                <button type="button" class="timer-btn timer-btn-reset" id="timerResetBtn" data-i18n="timerReset">إعادة</button>
+            <div class="timer-strip">
+              <div class="timer-top">
+                <span class="timer-clock" id="timerDisplay">03:00</span>
+                <div class="timer-actions">
+                  <button type="button" class="timer-btn primary" id="timerStartBtn" data-i18n="timerStart">ابدأ</button>
+                  <button type="button" class="timer-btn" id="timerResetBtn" data-i18n="timerReset">إعادة</button>
+                </div>
+              </div>
+              <div class="timer-track">
+                <div class="timer-fill" id="timerFill"></div>
               </div>
             </div>
           </div>
 
-          <div class="brew-steps-wrap">
-            <h3 data-i18n="stepsTitle">خطوات التحضير خطوة بخطوة</h3>
+          <div>
+            <h3 class="steps-heading" data-i18n="stepsTitle">خطوات التحضير</h3>
             <ul class="brew-steps" id="brewSteps"></ul>
-            <div class="brew-photo">
-              <img src="assets/beans.jpg" alt="ثلاث درجات تحميص مختلفة لحبوب القهوة المختصة" loading="lazy" />
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Newsletter Section -->
-    <section class="newsletter-section" id="newsletter">
-      <div class="container newsletter-grid">
+    <!-- Newsletter -->
+    <section class="newsletter-band" id="newsletter">
+      <div class="wrap newsletter-grid">
         <div>
-          <h2 data-i18n="newsTitle">خلي فنجانك الجاي على ذوقك</h2>
+          <h2 data-i18n="newsTitle">إصدارات الموسم في بريدك</h2>
           <p data-i18n="newsDesc">
-            اشترك في نشرة بُنّة وهنبعثلك تنبيه أول ما تنزل محاصيل موسمية جديدة وخصم 15% على أول طلب.
+            نرسل رسالة قصيرة فقط عند توفر محصول جديد، مع خصم 15% على أول طلب.
           </p>
         </div>
         <form class="newsletter-form" id="newsletterForm" novalidate>
@@ -233,10 +240,10 @@
             type="email"
             id="newsletterEmail"
             data-i18n-placeholder="newsPlaceholder"
-            placeholder="بريدك الإلكتروني"
+            placeholder="البريد الإلكتروني"
             required
           />
-          <button type="submit" class="btn btn-primary" data-i18n="newsBtn">اشترك الآن</button>
+          <button type="submit" class="newsletter-submit" data-i18n="newsBtn">اشتراك</button>
           <p class="form-msg" id="newsletterMsg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -245,41 +252,41 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="container">
+    <div class="wrap">
       <div class="footer-grid">
         <div>
-          <p class="footer-brand" data-i18n="brandName">بُنّة</p>
-          <p data-i18n="footerDesc">محمصة قهوة مختصة في قلب القاهرة — المعادي والزمالك.</p>
+          <p class="footer-mark" data-i18n="brandName">بُنّة</p>
+          <p data-i18n="footerDesc">محمصة قهوة مختصة في المعادي والزمالك، القاهرة.</p>
         </div>
         <div>
-          <h3 data-i18n="footerLinksTitle">استكشف</h3>
+          <h3 data-i18n="footerLinksTitle">روابط</h3>
           <ul>
-            <li><a href="#story" data-i18n="navStory">حكايتنا</a></li>
-            <li><a href="#menu" data-i18n="navMenu">القائمة</a></li>
-            <li><a href="#brew" data-i18n="navBrew">دليل التحضير</a></li>
+            <li><a href="#menu" data-i18n="navMenu">المحاصيل</a></li>
+            <li><a href="#story" data-i18n="navStory">الحكاية</a></li>
+            <li><a href="#brew" data-i18n="navBrew">التحضير</a></li>
           </ul>
         </div>
         <div>
-          <h3 data-i18n="footerHoursTitle">مواعيد العمل</h3>
+          <h3 data-i18n="footerHoursTitle">الزيارة</h3>
           <ul>
-            <li data-i18n="footerHours1">السبت – الأربعاء: 8 ص – 11 م</li>
-            <li data-i18n="footerHours2">الخميس – الجمعة: 8 ص – 12 ص</li>
-            <li data-i18n="footerLocation">شارع 9، المعادي — القاهرة</li>
+            <li data-i18n="footerHours1">السبت إلى الأربعاء، 8 ص حتى 11 م</li>
+            <li data-i18n="footerHours2">الخميس والجمعة، 8 ص حتى 12 ص</li>
+            <li data-i18n="footerLocation">شارع 9، المعادي، القاهرة</li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 BUNNA Roastery</span>
-        <span data-i18n="footerNote">مشروع تجريبي للعرض وجاهز للنشر المباشر على Netlify.</span>
+        <span data-i18n="footerNote">نسخة عرض واجهة أمامية</span>
       </div>
     </div>
   </footer>
 
-  <!-- Cart Drawer -->
+  <!-- Shopping Bag Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping Bag">
     <div class="drawer-head">
-      <h2 data-i18n="cartTitle">سلة طلباتك</h2>
+      <h2 data-i18n="cartTitle">حقيبة الطلبات</h2>
       <button type="button" class="close-btn" id="cartCloseBtn" aria-label="Close bag">×</button>
     </div>
     <div class="shipping-bar">
@@ -294,14 +301,13 @@
         <span data-i18n="subtotal">الإجمالي</span>
         <span id="cartSubtotal">0 ج.م</span>
       </div>
-      <button type="button" class="btn btn-primary checkout-btn" id="checkoutBtn" data-i18n="checkout">
-        تأكيد الطلب (تجريبي)
+      <button type="button" class="checkout-btn" id="checkoutBtn" data-i18n="checkout">
+        إتمام الطلب التجريبي
       </button>
-      <p class="checkout-note" data-i18n="checkoutNote">هذه واجهة عرض — لا يتم خصم أي مبالغ حقيقية.</p>
+      <p class="checkout-note" data-i18n="checkoutNote">واجهة عرض بدون دفع حقيقي</p>
     </div>
   </aside>
 
-  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>

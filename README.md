@@ -1,23 +1,29 @@
-# BUNNA Roastery — Specialty Coffee Website
+# BUNNA Roastery
 
-A responsive, bilingual (Arabic RTL / English LTR) specialty coffee roastery website built with semantic HTML5, modern CSS custom properties, and zero-dependency Vanilla JavaScript. Ready for instant deployment to **Netlify**.
+A responsive, bilingual (Arabic RTL / English LTR) specialty coffee roastery website built with semantic HTML5, modern CSS custom properties, and zero-dependency Vanilla JavaScript. Ready for GitHub Pages and Netlify.
 
-## Features
+## What Changed in the Editorial Redesign
 
-- **Bilingual i18n Switcher (AR / EN)**: Dynamically updates text, layout direction (`rtl` / `ltr`), and persists preference in `localStorage`.
-- **Editorial Design System**: Custom warm parchment, espresso, and roasted copper theme with bespoke photography.
-- **Filterable Menu & Custom Options**: Filter across Whole Beans, Espresso, Filter / V60, and Cold Brew; configure grind size and bag weight/cup size with live EGP pricing.
-- **Interactive Brew Calculator & Live Timer**: Switch between V60, French Press, AeroPress, and Espresso, adjust cup count (1–6), and follow timed step-by-step instructions.
-- **Persistent Shopping Bag Drawer**: Add/remove items, update quantities, free Cairo delivery progress bar, keyboard-accessible (`Esc` to close), and demo checkout confirmation.
-- **Newsletter Form Validation**: Client-side email format check with accessible live feedback (`aria-live="polite"`).
+- Full-viewport cinematic hero reel across four bespoke shots with Ken Burns camera motion, chapter progress bars, pause/play control, and automatic support for dropping in `assets/hero-film.mp4`.
+- Transparent overlay header that transitions smoothly to matte chalk on scroll, using a balanced three-column layout.
+- Refined typography pairing `IBM Plex Sans Arabic`, `Inter`, and `Cormorant Garamond`.
+- Sharp architectural catalog cards with clean origin/process metadata, hairline roast meters, and live EGP pricing.
+- Minimal brew lab with underline method tabs, exact ratio calculator, and a live progress bar timer.
+- Removed em-dashes, en-dashes, and filler bullet characters across UI copy and documentation.
 
-## Project Structure
+## Deploy an Optional Real Hero Video
+
+If you want real live-action filmed footage in the hero background, place a compressed H.264 MP4 (under 6 MB, 1080p, muted) at `assets/hero-film.mp4` and set `HERO_VIDEO_URL = "assets/hero-film.mp4"` in `app.js`. Keeping it empty avoids unnecessary 404 requests while using the animated hero reel.
+
+## Structure
 
 ```text
 bunna-coffee/
 ├── assets/
+│   ├── bar.jpg
 │   ├── beans.jpg
 │   ├── drinks.jpg
+│   ├── espresso.jpg
 │   ├── hero.jpg
 │   └── roaster.jpg
 ├── index.html
@@ -27,25 +33,7 @@ bunna-coffee/
 └── README.md
 ```
 
-## Deploy to Netlify
+## Live Deployment
 
-### Option 1: GitHub CI/CD (Recommended)
-1. Push this folder to a GitHub repository.
-2. In Netlify, choose **Add new site → Import an existing project** and select the repo.
-3. Leave the build command empty; `netlify.toml` automatically sets `publish = "."`, security headers, and caching rules.
-4. Click **Deploy site**.
-
-### Option 2: Netlify Drop (Fastest Manual)
-Drag and drop the entire `bunna-coffee` folder into [app.netlify.com/drop](https://app.netlify.com/drop).
-
-### Option 3: Netlify CLI
-```bash
-npx netlify-cli deploy --prod --dir=.
-```
-
-## Engineering Notes (Backend Extension Path)
-
-This demo intentionally uses static files + `localStorage` so it deploys with zero server cost on Netlify. To upgrade it into a full-stack production store (matching the UniCare architecture style):
-- Add an **ASP.NET Core Web API** + **SQL Server** backend for `Products`, `Orders`, `OrderItems`, and `NewsletterSubscribers`.
-- Host the API separately (Azure App Service, Railway, or Docker VPS) and point frontend `fetch()` calls to it over HTTPS with CORS enabled.
-- Add real payments via **Paymob** using server-side order creation and HMAC-verified webhooks.
+- GitHub Pages: `https://hend-abdo.github.io/bunna-roastery/`
+- Netlify: import the repository and `netlify.toml` handles publishing, caching, and security headers automatically.

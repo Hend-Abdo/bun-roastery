@@ -1,95 +1,95 @@
 /* ==========================================================================
-   BUNNA ROASTERY — Interactive Application Logic
-   Vanilla ES6+, Zero Dependencies, Clean State Management
+   BUNNA ROASTERY
+   Client-side state, i18n, cinematic hero reel, brew lab, and bag drawer
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const STORAGE_KEYS = {
-    lang: "bunna_lang_v1",
-    cart: "bunna_cart_v1",
+    lang: "bunna_lang_v2",
+    cart: "bunna_cart_v2",
   };
 
   const FREE_SHIPPING_THRESHOLD = 650;
+  const REEL_DURATION_MS = 6500;
+  // Set to "assets/hero-film.mp4" after adding a real H.264 MP4 file
+  const HERO_VIDEO_URL = "";
 
   const I18N = {
     ar: {
       brandName: "بُنّة",
-      navStory: "حكايتنا",
-      navMenu: "القائمة",
-      navBrew: "دليل التحضير",
-      navNewsletter: "النشرة",
-      cart: "السلة",
-      heroKicker: "محمصة قهوة مختصة — القاهرة",
-      heroTitle: "تحميص يومي يليق بأول فنجان في يومك",
+      navMenu: "المحاصيل",
+      navStory: "الحكاية",
+      navBrew: "التحضير",
+      cart: "الحقيبة",
+      heroLocation: "المعادي والزمالك، القاهرة",
+      heroTitle: "قهوة محمصة بهدوء، لتفاصيل صباحك",
+      heroCtaPrimary: "تصفح المحاصيل",
+      heroCtaSecondary: "دليل التحضير",
       heroLead:
-        "نختار محاصيل أحادية المصدر من مزارع إثيوبيا وكولومبيا واليمن، ونحمصها على دفعات صغيرة كل أسبوع عشان توصلك طازة بنكهتها الكاملة.",
-      heroCtaPrimary: "تصفّح المحاصيل والمشروبات",
-      heroCtaSecondary: "احسب وصفة التحضير",
-      statOrigins: "مزارع معتمدة",
-      statFresh: "تحميص طازج أسبوعياً",
-      statScore: "متوسط تقييم SCA",
-      storyLabel: "حكايتنا وحرفتنا",
-      storyTitle: "من أول حبة خضراء لحد آخر رشفة",
+        "محاصيل موسمية أحادية المصدر من إثيوبيا وكولومبيا واليمن، نحمصها أسبوعياً على دفعات صغيرة.",
+      storyLabel: "الحكاية",
+      storyTitle: "مساحة هادئة لفنجان متوازن",
       storyDesc:
-        "في بُنّة، مش بس بنبيع قهوة — بنوثّق رحلة كل محصول ونختبر منحنى التحميص لكل دفعة قبل ما نقدمها لك.",
-      storyP1Title: "شراء مباشر من المزارع",
-      storyP1Desc: "بنشتغل مع مزارع صغيرة بتركز على الجودة والمعالجة النظيفة والتجارة العادلة.",
-      storyP2Title: "تحميص بدفعات صغيرة",
-      storyP2Desc: "كل طلب بيتحمص قبل الشحن بحد أقصى 48 ساعة عشان يحتفظ بالزيوت العطرية.",
-      storyP3Title: "طحن مخصص لطريقة تحضيرك",
-      storyP3Desc: "سواء حبوب كاملة، إسبريسو، V60، أو كنكة تركي — بنطحنها بدرجة الدقة المناسبة.",
-      menuLabel: "القائمة المختارة",
-      menuTitle: "محاصيل ومشروبات بُنّة",
-      menuDesc: "اختار بين حبوب القهوة المختصة أو مشروباتنا اليومية، واضبط درجة الطحن والوزن قبل ما تضيف للسلة.",
+        "نختار كل محصول من مزرعته مباشرة، ونجرب منحنى التحميص حتى نصل إلى أوضح نكهة طبيعية في الحبة قبل ما توصلك بأيام قليلة من التحميص.",
+      storyP1Title: "مصادر مباشرة وموسمية",
+      storyP1Desc: "تعاون مستمر مع 14 مزرعة صغيرة في شرق أفريقيا وأمريكا اللاتينية واليمن.",
+      storyP2Title: "تحميص أسبوعي طازج",
+      storyP2Desc: "يشحن كل طلب خلال 48 ساعة من التحميص للحفاظ على العطر والنكهة.",
+      storyP3Title: "طحن دقيق لعدتك",
+      storyP3Desc: "حبوب كاملة أو مطحونة بدقة للإسبريسو والتقطير اليدوي والقهوة التركية.",
+      menuLabel: "القائمة",
+      menuTitle: "محاصيل ومشروبات اليوم",
       filterAll: "الكل",
       filterBeans: "حبوب محمصة",
       filterEspresso: "إسبريسو",
-      filterFilter: "تقطير V60",
-      filterCold: "قهوة باردة",
+      filterFilter: "تقطير",
+      filterCold: "بارد",
       currency: "ج.م",
-      addToCart: "أضف للسلة",
-      brewLabel: "تفاعل معنا",
-      brewTitle: "حاسبة ومؤقّت التحضير",
-      brewDesc: "اختار طريقتك المفضلة وعدد الأكواب، وهنحسب لك الوزن والمية ودرجة الحرارة بالمللي مع مؤقّت حي.",
+      addToCart: "أضف للحقيبة",
+      brewLabel: "مختبر التحضير",
+      brewTitle: "حاسبة ومؤقّت الوصفة",
+      brewDesc:
+        "اختار طريقة التحضير وعدد الأكواب، وسنحسب لك الكميات المضبوطة مع مؤقت حي خطوة بخطوة.",
       cupsTitle: "عدد الأكواب",
-      cupsSub: "كوب قياسي ~250 مل",
-      metricCoffee: "وزن القهوة",
-      metricWater: "كمية الماء",
-      metricTemp: "درجة الحرارة",
+      cupsSub: "كوب قياسي 250 مل تقريباً",
+      metricCoffee: "القهوة",
+      metricWater: "الماء",
+      metricTemp: "الحرارة",
       metricRatio: "النسبة",
       timerStart: "ابدأ",
       timerPause: "إيقاف",
       timerReset: "إعادة",
-      stepsTitle: "خطوات التحضير خطوة بخطوة",
-      newsTitle: "خلي فنجانك الجاي على ذوقك",
-      newsDesc: "اشترك في نشرة بُنّة وهنبعثلك تنبيه أول ما تنزل محاصيل موسمية جديدة وخصم 15% على أول طلب.",
-      newsPlaceholder: "بريدك الإلكتروني",
-      newsBtn: "اشترك الآن",
-      newsError: "من فضلك اكتب بريد إلكتروني صحيح.",
-      newsSuccess: "تم تسجيلك بنجاح! كود الخصم التجريبي: BUNNA15",
-      footerDesc: "محمصة قهوة مختصة في قلب القاهرة — المعادي والزمالك.",
-      footerLinksTitle: "استكشف",
-      footerHoursTitle: "مواعيد العمل",
-      footerHours1: "السبت – الأربعاء: 8 ص – 11 م",
-      footerHours2: "الخميس – الجمعة: 8 ص – 12 ص",
-      footerLocation: "شارع 9، المعادي — القاهرة",
-      footerNote: "مشروع تجريبي للعرض وجاهز للنشر المباشر على Netlify.",
-      cartTitle: "سلة طلباتك",
-      cartEmpty: "سلتك فاضية حالياً. اختار محصولك الأول!",
+      stepsTitle: "خطوات التحضير",
+      newsTitle: "إصدارات الموسم في بريدك",
+      newsDesc:
+        "نرسل رسالة قصيرة فقط عند توفر محصول جديد، مع خصم 15% على أول طلب.",
+      newsPlaceholder: "البريد الإلكتروني",
+      newsBtn: "اشتراك",
+      newsError: "يرجى إدخال بريد إلكتروني صحيح.",
+      newsSuccess: "تم اشتراكك بنجاح. كود الخصم التجريبي: BUNNA15",
+      footerDesc: "محمصة قهوة مختصة في المعادي والزمالك، القاهرة.",
+      footerLinksTitle: "روابط",
+      footerHoursTitle: "الزيارة",
+      footerHours1: "السبت إلى الأربعاء، 8 ص حتى 11 م",
+      footerHours2: "الخميس والجمعة، 8 ص حتى 12 ص",
+      footerLocation: "شارع 9، المعادي، القاهرة",
+      footerNote: "نسخة عرض واجهة أمامية",
+      cartTitle: "حقيبة الطلبات",
+      cartEmpty: "حقيبتك فارغة حالياً. اختار أول محصول لك.",
       subtotal: "الإجمالي",
-      checkout: "تأكيد الطلب (تجريبي)",
-      checkoutNote: "هذه واجهة عرض — لا يتم خصم أي مبالغ حقيقية.",
+      checkout: "إتمام الطلب التجريبي",
+      checkoutNote: "واجهة عرض بدون دفع حقيقي",
       remove: "حذف",
-      shippingFree: "مبروك! حصلت على شحن مجاني داخل القاهرة.",
-      shippingLeft: "اضف بقيمة {amount} ج.م للحصول على شحن مجاني.",
-      addedToast: "تمت إضافة «{name}» للسلة",
-      checkoutToast: "تم استلام طلبك التجريبي بنجاح بإجمالي {total} ج.م ☕",
+      shippingFree: "تم تفعيل الشحن المجاني داخل القاهرة.",
+      shippingLeft: "متبقي {amount} ج.م للشحن المجاني داخل القاهرة.",
+      addedToast: "تمت إضافة {name} إلى الحقيبة",
+      checkoutToast: "تم استلام طلبك التجريبي بإجمالي {total} ج.م",
       grindWhole: "حبوب كاملة",
-      grindEspresso: "ناعم (إسبريسو)",
-      grindFilter: "متوسط (V60)",
-      grindTurkish: "ناعم جداً (تركي)",
+      grindEspresso: "إسبريسو ناعم",
+      grindFilter: "تقطير متوسط",
+      grindTurkish: "تركي ناعم جداً",
       weight250: "250 جم",
       weight500: "500 جم",
       weight1000: "1 كجم",
@@ -98,87 +98,103 @@
     },
     en: {
       brandName: "BUNNA",
-      navStory: "Our Story",
-      navMenu: "Menu",
-      navBrew: "Brew Guide",
-      navNewsletter: "Journal",
-      cart: "Cart",
-      heroKicker: "Specialty Coffee Roastery — Cairo",
-      heroTitle: "Small-batch roasting crafted for your first cup",
+      navMenu: "Shop",
+      navStory: "Story",
+      navBrew: "Brew",
+      cart: "Bag",
+      heroLocation: "Maadi & Zamalek, Cairo",
+      heroTitle: "Quietly roasted for your morning ritual",
+      heroCtaPrimary: "Shop Harvests",
+      heroCtaSecondary: "Brew Guide",
       heroLead:
-        "We source single-origin harvests from Ethiopia, Colombia, and Yemen — roasted in small batches weekly so every bag arrives vibrant and fresh.",
-      heroCtaPrimary: "Explore Beans & Drinks",
-      heroCtaSecondary: "Brew Calculator",
-      statOrigins: "Partner Farms",
-      statFresh: "Weekly Small Batches",
-      statScore: "Avg. SCA Score",
-      storyLabel: "Our Craft",
-      storyTitle: "From green cherry to final pour",
+        "Seasonal single-origin lots from Ethiopia, Colombia, and Yemen, roasted weekly in small batches.",
+      storyLabel: "Our Story",
+      storyTitle: "A calm space built around balance",
       storyDesc:
-        "At Bunna, we trace every lot back to its grower and dial in a dedicated roast curve before sharing it with your cup.",
-      storyP1Title: "Direct Farm Sourcing",
-      storyP1Desc: "We partner directly with growers focused on clean processing and fair trade.",
-      storyP2Title: "Roasted in Small Batches",
-      storyP2Desc: "Every online order ships within 48 hours of roasting to lock in aromatics.",
-      storyP3Title: "Custom Precision Grind",
-      storyP3Desc: "Whole bean, Espresso, V60 filter, or fine Turkish — dialed for your setup.",
-      menuLabel: "Curated Menu",
-      menuTitle: "Bunna Harvests & Bar",
-      menuDesc: "Browse single-origin beans and daily drinks. Choose grind size and bag weight before adding.",
+        "We source every lot directly from its grower and tune each roast curve until the bean speaks clearly, shipped within days of roasting.",
+      storyP1Title: "Direct seasonal sourcing",
+      storyP1Desc: "Long-term partnerships across 14 small farms in East Africa, Latin America, and Yemen.",
+      storyP2Title: "Small-batch weekly roasts",
+      storyP2Desc: "Online orders dispatch within 48 hours of roasting to preserve aromatics.",
+      storyP3Title: "Precision grind options",
+      storyP3Desc: "Whole bean or freshly dialed for Espresso, Filter pour-over, or fine Turkish.",
+      menuLabel: "Menu",
+      menuTitle: "Current Harvests & Bar",
       filterAll: "All",
-      filterBeans: "Whole Beans",
+      filterBeans: "Beans",
       filterEspresso: "Espresso",
-      filterFilter: "Filter / V60",
-      filterCold: "Cold Brew",
+      filterFilter: "Filter",
+      filterCold: "Cold",
       currency: "EGP",
-      addToCart: "Add to Cart",
-      brewLabel: "Interactive Tool",
-      brewTitle: "Brew Ratio & Timer",
-      brewDesc: "Pick your brewing method and cup count to calculate exact dose, water volume, temperature, and follow our live timer.",
-      cupsTitle: "Number of Cups",
-      cupsSub: "Standard cup ~250 ml",
-      metricCoffee: "Coffee Dose",
-      metricWater: "Water Volume",
-      metricTemp: "Water Temp",
-      metricRatio: "Brew Ratio",
+      addToCart: "Add to Bag",
+      brewLabel: "Brew Lab",
+      brewTitle: "Ratio & Timer Guide",
+      brewDesc:
+        "Choose your brew method and cup count to calculate exact dose, water, temperature, and track every pour live.",
+      cupsTitle: "Cups",
+      cupsSub: "Standard cup around 250 ml",
+      metricCoffee: "Coffee",
+      metricWater: "Water",
+      metricTemp: "Temp",
+      metricRatio: "Ratio",
       timerStart: "Start",
       timerPause: "Pause",
       timerReset: "Reset",
-      stepsTitle: "Step-by-Step Guide",
-      newsTitle: "First dibs on seasonal harvests",
-      newsDesc: "Join the Bunna journal for fresh micro-lot drops and 15% off your first bag.",
-      newsPlaceholder: "Your email address",
-      newsBtn: "Subscribe",
+      stepsTitle: "Method Steps",
+      newsTitle: "Seasonal drops by email",
+      newsDesc:
+        "A short note only when a fresh micro-lot lands, plus 15% off your first bag.",
+      newsPlaceholder: "Email address",
+      newsBtn: "Join",
       newsError: "Please enter a valid email address.",
-      newsSuccess: "You are subscribed! Demo code: BUNNA15",
-      footerDesc: "Specialty coffee roastery in Cairo — Maadi & Zamalek.",
+      newsSuccess: "Subscribed. Demo discount code: BUNNA15",
+      footerDesc: "Specialty coffee roastery in Maadi and Zamalek, Cairo.",
       footerLinksTitle: "Explore",
-      footerHoursTitle: "Opening Hours",
-      footerHours1: "Sat – Wed: 8 AM – 11 PM",
-      footerHours2: "Thu – Fri: 8 AM – 12 AM",
-      footerLocation: "Road 9, Maadi — Cairo",
-      footerNote: "Demo frontend project, pre-configured for Netlify deployment.",
+      footerHoursTitle: "Visit",
+      footerHours1: "Saturday to Wednesday, 8 AM to 11 PM",
+      footerHours2: "Thursday and Friday, 8 AM to 12 AM",
+      footerLocation: "Road 9, Maadi, Cairo",
+      footerNote: "Frontend portfolio showcase",
       cartTitle: "Your Bag",
-      cartEmpty: "Your bag is currently empty. Pick your first roast!",
+      cartEmpty: "Your bag is empty. Pick your first roast.",
       subtotal: "Subtotal",
       checkout: "Demo Checkout",
-      checkoutNote: "Portfolio demo — no real payment is charged.",
+      checkoutNote: "Showcase interface without real payment",
       remove: "Remove",
-      shippingFree: "Unlocked! Free delivery within Cairo.",
-      shippingLeft: "Add {amount} EGP more for free Cairo delivery.",
-      addedToast: "Added \"{name}\" to your bag",
-      checkoutToast: "Demo order received! Total: {total} EGP",
-      grindWhole: "Whole Bean",
-      grindEspresso: "Fine (Espresso)",
-      grindFilter: "Medium (V60)",
-      grindTurkish: "Extra Fine (Turkish)",
-      weight250: "250g",
-      weight500: "500g",
-      weight1000: "1kg",
+      shippingFree: "Free Cairo delivery unlocked.",
+      shippingLeft: "Add {amount} EGP for free Cairo delivery.",
+      addedToast: "Added {name} to bag",
+      checkoutToast: "Demo order received. Total {total} EGP",
+      grindWhole: "Whole bean",
+      grindEspresso: "Espresso fine",
+      grindFilter: "Filter medium",
+      grindTurkish: "Turkish extra fine",
+      weight250: "250 g",
+      weight500: "500 g",
+      weight1000: "1 kg",
       sizeSingle: "Regular",
       sizeLarge: "Large",
     },
   };
+
+  const REEL_CAPTIONS = [
+    {
+      ar: "استخلاص إسبريسو متوازن بكريمة ذهبية كثيفة من محمصة المعادي.",
+      en: "Balanced bottomless espresso extraction pulled daily at our Maadi bar.",
+    },
+    {
+      ar: "تقطير يدوي هادئ يبرز الروائح الزهرية والحلاوة الطبيعية لكل محصول.",
+      en: "Slow hand pours designed to highlight floral clarity and natural sweetness.",
+    },
+    {
+      ar: "مساحة مستوحاة من هدوء العمارة القاهرية وبساطة البار الإسكندنافي.",
+      en: "A limewash and walnut space built for unhurried mornings in Cairo.",
+    },
+    {
+      ar: "تحميص طازج بدفعات صغيرة كل أسبوع للحفاظ على شخصية الحبة.",
+      en: "Small-batch weekly roasting tuned carefully for each origin.",
+    },
+  ];
 
   const PRODUCTS = [
     {
@@ -187,10 +203,10 @@
       roastLevel: 2,
       price: 380,
       image: "assets/beans.jpg",
-      origin: "Ethiopia • Washed",
-      tag: { ar: "الأكثر مبيعاً", en: "Bestseller" },
+      origin: "Ethiopia",
+      process: "Washed",
       name: { ar: "إثيوبيا يرجاشيف", en: "Ethiopia Yirgacheffe" },
-      notes: { ar: "ياسمين، خوخ أبيض، قشر برتقال منعش", en: "Jasmine, white peach, bright citrus zest" },
+      notes: { ar: "ياسمين، خوخ أبيض، قشر برتقال", en: "Jasmine, white peach, citrus zest" },
       configurable: "bag",
     },
     {
@@ -199,10 +215,10 @@
       roastLevel: 3,
       price: 360,
       image: "assets/roaster.jpg",
-      origin: "Colombia • Honey",
-      tag: { ar: "محصول جديد", en: "New Harvest" },
+      origin: "Colombia",
+      process: "Honey",
       name: { ar: "كولومبيا هويلا", en: "Colombia Huila" },
-      notes: { ar: "كراميل محمص، شوكولاتة بالحليب، تفاح أحمر", en: "Toasted caramel, milk chocolate, red apple" },
+      notes: { ar: "كراميل، شوكولاتة بالحليب، تفاح أحمر", en: "Caramel, milk chocolate, red apple" },
       configurable: "bag",
     },
     {
@@ -210,23 +226,23 @@
       category: "beans",
       roastLevel: 4,
       price: 490,
-      image: "assets/beans.jpg",
-      origin: "Yemen • Natural",
-      tag: { ar: "إصدار محدود", en: "Limited Lot" },
+      image: "assets/bar.jpg",
+      origin: "Yemen",
+      process: "Natural",
       name: { ar: "اليمن حراز", en: "Yemen Haraz" },
-      notes: { ar: "تين مجفف، كاكاو داكن، هيل خفيف", en: "Dried fig, dark cocoa, gentle cardamom" },
+      notes: { ar: "تين مجفف، كاكاو داكن، هيل خفيف", en: "Dried fig, dark cocoa, soft cardamom" },
       configurable: "bag",
     },
     {
-      id: "cortado",
+      id: "espresso-shot",
       category: "espresso",
       roastLevel: 4,
       price: 85,
-      image: "assets/drinks.jpg",
+      image: "assets/espresso.jpg",
       origin: "House Blend",
-      tag: { ar: "ساخن", en: "Hot Bar" },
-      name: { ar: "كورتادو بُنّة", en: "Bunna Cortado" },
-      notes: { ar: "شوت دبل إسبريسو متوازن مع حليب مخملي دافئ", en: "Balanced double espresso with silky micro-foam" },
+      process: "9 Bar",
+      name: { ar: "دبل إسبريسو بُنّة", en: "Bunna Double Espresso" },
+      notes: { ar: "بندق محمص، شوكولاتة داكنة، قوام مخملي", en: "Toasted hazelnut, dark cocoa, syrupy body" },
       configurable: "cup",
     },
     {
@@ -236,9 +252,9 @@
       price: 95,
       image: "assets/hero.jpg",
       origin: "Single Origin",
-      tag: { ar: "تحضير يدوي", en: "Hand Pour" },
-      name: { ar: "V60 تقطير يدوي", en: "Hand-Poured V60" },
-      notes: { ar: "استخلاص نقي يبرز الفاكهية والزهور في المحصول", en: "Clean extraction highlighting floral & fruit clarity" },
+      process: "Pour Over",
+      name: { ar: "تقطير V60 يدوي", en: "Hand-Poured V60" },
+      notes: { ar: "كوب صافي بنوتات زهرية وفاكهية واضحة", en: "Clean cup with crisp floral and stone fruit notes" },
       configurable: "cup",
     },
     {
@@ -247,110 +263,105 @@
       roastLevel: 3,
       price: 110,
       image: "assets/drinks.jpg",
-      origin: "18h Steep",
-      tag: { ar: "بارد ومنعش", en: "Chilled" },
+      origin: "Cold Steep",
+      process: "18 Hours",
       name: { ar: "كولد برو 18 ساعة", en: "18h Cold Brew" },
-      notes: { ar: "نقع بارد بطيء بطعم شوكولاتة ناعمة وحموضة منخفضة", en: "Slow cold-steeped with smooth cocoa and low acidity" },
+      notes: { ar: "نقع بارد بطيء بطعم شوكولاتة ناعمة", en: "Slow cold steep with smooth cocoa sweetness" },
       configurable: "cup",
     },
   ];
 
   const BREW_METHODS = {
     v60: {
-      name: { ar: "V60 تقطير", en: "V60 Pour Over" },
-      sub: { ar: "نقي وزهري", en: "Clean & floral" },
+      name: { ar: "تقطير V60", en: "V60" },
       coffeePerCup: 15,
       waterPerCup: 250,
       temp: "93°C",
-      ratio: "1 : 16.5",
+      ratio: "1:16.5",
       seconds: 180,
       steps: {
         ar: [
-          { t: "0:00", title: "الترطيب (Bloom)", desc: "صب ضعف وزن القهوة ماء ساخن وانتظر 45 ثانية لخروج الغازات." },
-          { t: "0:45", title: "الصبة الأولى", desc: "صب بحركة دائرية هادية لحد 60% من إجمالي كمية الماء." },
-          { t: "1:30", title: "الصبة الأخيرة", desc: "أكمل باقي الماء ببطء من المنتصف للأطراف." },
-          { t: "3:00", title: "جاهز للتقديم", desc: "شيل الفلتر، حرك الإبريق بخفة، واستمتع بفنجانك." },
+          { t: "0:00", title: "الترطيب", desc: "صب ضعف وزن القهوة ماء ساخن وانتظر 45 ثانية." },
+          { t: "0:45", title: "الصبة الأولى", desc: "صب بحركة دائرية هادئة حتى 60% من الماء." },
+          { t: "1:30", title: "الصبة الثانية", desc: "أكمل باقي الماء ببطء من المنتصف للأطراف." },
+          { t: "3:00", title: "التقديم", desc: "ارفع القمع، حرك الإبريق بخفة، وقدمها دافئة." },
         ],
         en: [
           { t: "0:00", title: "Bloom", desc: "Pour twice the coffee weight in water and rest for 45 seconds." },
-          { t: "0:45", title: "First Pour", desc: "Pour slowly in gentle concentric circles up to 60% total water." },
-          { t: "1:30", title: "Final Pour", desc: "Add the remaining water evenly to finish extraction." },
-          { t: "3:00", title: "Serve", desc: "Remove the dripper, give the carafe a swirl, and enjoy." },
+          { t: "0:45", title: "First pour", desc: "Pour slowly in steady circles up to 60% total water." },
+          { t: "1:30", title: "Second pour", desc: "Complete the remaining volume evenly to finish." },
+          { t: "3:00", title: "Serve", desc: "Lift the dripper, swirl gently, and pour." },
         ],
       },
     },
     french: {
       name: { ar: "فرنش برس", en: "French Press" },
-      sub: { ar: "قوام غني", en: "Full-bodied" },
       coffeePerCup: 18,
       waterPerCup: 250,
       temp: "94°C",
-      ratio: "1 : 14",
+      ratio: "1:14",
       seconds: 240,
       steps: {
         ar: [
-          { t: "0:00", title: "إضافة القهوة والماء", desc: "استخدم طحنة خشنة وصب كامل كمية الماء مرة واحدة." },
-          { t: "1:00", title: "تقليب خفيف", desc: "قلّب السطح بلطف واغطّي الفرنش برس بدون ضغط." },
-          { t: "4:00", title: "اكسر الطبقة واضغط", desc: "اكسر القشرة العلوية واضغط المكبس ببطء للأسفل." },
-          { t: "4:15", title: "صب فوراً", desc: "صب القهوة في الفناجين عشان ما تكملش استخلاص وتزيد مرارتها." },
+          { t: "0:00", title: "النقع", desc: "أضف طحنة خشنة وصب كامل الماء مرة واحدة." },
+          { t: "1:00", title: "التقليب", desc: "قلّب السطح بلطف وغطّ الإبريق بدون ضغط." },
+          { t: "4:00", title: "الضغط", desc: "اكسر الطبقة العلوية واضغط المكبس ببطء للأسفل." },
+          { t: "4:15", title: "الصب", desc: "اسكبها فوراً حتى لا تزيد المرارة مع الوقت." },
         ],
         en: [
-          { t: "0:00", title: "Add & Steep", desc: "Use coarse grounds and pour all water evenly." },
-          { t: "1:00", title: "Gentle Stir", desc: "Stir once and place the lid without plunging yet." },
-          { t: "4:00", title: "Break & Plunge", desc: "Break the crust and slowly press the plunger down." },
-          { t: "4:15", title: "Decant", desc: "Pour immediately to avoid over-extraction." },
+          { t: "0:00", title: "Steep", desc: "Use coarse grounds and pour all water evenly." },
+          { t: "1:00", title: "Stir", desc: "Stir lightly and rest the lid without plunging." },
+          { t: "4:00", title: "Plunge", desc: "Break the crust and press down smoothly." },
+          { t: "4:15", title: "Decant", desc: "Pour right away to avoid over-extraction." },
         ],
       },
     },
     aeropress: {
       name: { ar: "إيروبرس", en: "AeroPress" },
-      sub: { ar: "مرن وسريع", en: "Balanced & fast" },
       coffeePerCup: 14,
       waterPerCup: 220,
       temp: "88°C",
-      ratio: "1 : 15.5",
+      ratio: "1:15.5",
       seconds: 120,
       steps: {
         ar: [
-          { t: "0:00", title: "الصب والتقليب", desc: "صب الماء مع طحنة متوسطة ناعمة وقلّب 5 مرات." },
-          { t: "0:30", title: "النقع السريع", desc: "ركّب المكبس بخفة فوق القهوة وسيبها تستخلص." },
-          { t: "1:20", title: "الضغط الثابت", desc: "اضغط بثبات لمدة 35 ثانية لحد ما تسمع صوت الهس الخفيف." },
-          { t: "2:00", title: "جاهز", desc: "قوام كريمي نظيف تقدر تخففه بماء ساخن أو تشربه مركز." },
+          { t: "0:00", title: "الخلط", desc: "صب الماء فوق طحنة متوسطة ناعمة وقلب 5 مرات." },
+          { t: "0:30", title: "الإغلاق", desc: "ركب المكبس بخفة للحفاظ على الحرارة والضغط." },
+          { t: "1:20", title: "الكبس", desc: "اضغط بثبات لمدة 35 ثانية بهدوء." },
+          { t: "2:00", title: "الاستمتاع", desc: "قوام متوازن يمكن شربه مركزاً أو مخففاً بماء دافئ." },
         ],
         en: [
-          { t: "0:00", title: "Pour & Stir", desc: "Add water over medium-fine grounds and stir 5 times." },
-          { t: "0:30", title: "Steep", desc: "Insert plunger lightly to seal and let steep." },
-          { t: "1:20", title: "Steady Press", desc: "Press evenly for ~35 seconds until a gentle hiss." },
-          { t: "2:00", title: "Enjoy", desc: "Smooth, syrupy cup ready straight or topped with hot water." },
+          { t: "0:00", title: "Mix", desc: "Pour over medium-fine grounds and stir five times." },
+          { t: "0:30", title: "Seal", desc: "Insert the plunger lightly to hold the brew." },
+          { t: "1:20", title: "Press", desc: "Press evenly for around 35 seconds." },
+          { t: "2:00", title: "Enjoy", desc: "Smooth body ready straight or lengthened with water." },
         ],
       },
     },
     espresso: {
       name: { ar: "إسبريسو", en: "Espresso" },
-      sub: { ar: "كثيف ومركز", en: "Bold & syrupy" },
       coffeePerCup: 18,
       waterPerCup: 36,
       temp: "93°C",
-      ratio: "1 : 2",
+      ratio: "1:2",
       seconds: 28,
       steps: {
         ar: [
-          { t: "0:00", title: "الطحن والكبس", desc: "18 جم طحنة ناعمة مع توزيع متساوي وكبس مستقيم." },
-          { t: "0:05", title: "بداية النزول", desc: "تبدأ أول قطرات كثيفة بلون البندق الغامق." },
-          { t: "0:15", title: "تدفق متوازن", desc: "استخلاص ناعم ومستمر بقوام شبيه بالعسل الدافئ." },
-          { t: "0:28", title: "إيقاف الاستخلاص", desc: "الهدف 36 جم إسبريسو بكريمة ذهبية متماسكة." },
+          { t: "0:00", title: "التحضير", desc: "18 جم طحنة ناعمة مع توزيع متوازن وكبس مستقيم." },
+          { t: "0:05", title: "أول قطرات", desc: "تبدأ الكريمة الكثيفة بالنزول بلون البندق." },
+          { t: "0:15", title: "التدفق", desc: "استخلاص ناعم ومتصل بقوام يشبه العسل الدافئ." },
+          { t: "0:28", title: "الإنهاء", desc: "الهدف 36 جم إسبريسو متوازن وكثيف." },
         ],
         en: [
-          { t: "0:00", title: "Dose & Tamp", desc: "18g fine grind, evenly distributed and tamped level." },
-          { t: "0:05", title: "First Drops", desc: "Dark hazelnut drops emerge under 9-bar pressure." },
-          { t: "0:15", title: "Sweet Flow", desc: "Warm honey-like stream with steady flow rate." },
-          { t: "0:28", title: "Cut the Shot", desc: "Target 36g yield topped with tiger-striped crema." },
+          { t: "0:00", title: "Prep", desc: "18 g fine grind, distributed evenly and tamped level." },
+          { t: "0:05", title: "First drops", desc: "Rich hazelnut drops appear at 9 bar." },
+          { t: "0:15", title: "Flow", desc: "A steady warm stream with balanced gloss." },
+          { t: "0:28", title: "Finish", desc: "Target 36 g yield with velvety crema." },
         ],
       },
     },
   };
 
-  // App state
   const state = {
     lang: loadStorage(STORAGE_KEYS.lang, "ar"),
     filter: "all",
@@ -358,6 +369,9 @@
     cups: 2,
     timerRemaining: BREW_METHODS.v60.seconds,
     timerId: null,
+    reelIndex: 0,
+    reelPaused: false,
+    reelId: null,
     cart: loadStorage(STORAGE_KEYS.cart, []),
   };
 
@@ -374,7 +388,7 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // ignore storage errors in restricted browsing contexts
+      // safe fallback
     }
   }
 
@@ -388,14 +402,98 @@
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
 
-  let toastTimeout = null;
-  function showToast(message) {
+  let toastTimer = null;
+  function showToast(msg) {
     const el = document.getElementById("toast");
     if (!el) return;
-    el.textContent = message;
+    el.textContent = msg;
     el.classList.add("show");
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => el.classList.remove("show"), 2600);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  /* Cinematic Hero Reel & Optional Real MP4 Auto-Loader */
+  function initHeroReel() {
+    const slides = Array.from(document.querySelectorAll(".reel-slide"));
+    const dotsWrap = document.getElementById("reelDots");
+    const captionEl = document.getElementById("reelCaption");
+    const heroEl = document.getElementById("heroSection");
+    const pauseBtn = document.getElementById("reelPauseBtn");
+    const videoEl = document.getElementById("heroVideo");
+
+    if (!slides.length || !dotsWrap) return;
+
+    // Optional drop-in real MP4 support: set HERO_VIDEO_URL once assets/hero-film.mp4 is added
+    if (videoEl && HERO_VIDEO_URL && !window.__BUNNA_ARTIFACT__) {
+      videoEl.src = HERO_VIDEO_URL;
+      videoEl.addEventListener("canplay", () => {
+        videoEl.classList.add("ready");
+        videoEl.play().catch(() => {});
+      }, { once: true });
+      videoEl.load();
+    }
+
+    function renderDots() {
+      dotsWrap.innerHTML = slides
+        .map((_, idx) => {
+          const cls = idx < state.reelIndex ? "done" : idx === state.reelIndex ? "active" : "";
+          return `<button type="button" class="reel-dot ${cls}" data-slide="${idx}" aria-label="Scene ${idx + 1}"><span></span></button>`;
+        })
+        .join("");
+
+      dotsWrap.querySelectorAll("[data-slide]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goToSlide(Number(btn.getAttribute("data-slide")));
+        });
+      });
+    }
+
+    function goToSlide(index) {
+      state.reelIndex = (index + slides.length) % slides.length;
+      slides.forEach((sl, idx) => {
+        sl.classList.toggle("active", idx === state.reelIndex);
+        if (idx === state.reelIndex) {
+          const img = sl.querySelector("img");
+          if (img) {
+            img.style.animation = "none";
+            void img.offsetWidth;
+            img.style.animation = "";
+          }
+        }
+      });
+      if (captionEl && REEL_CAPTIONS[state.reelIndex]) {
+        captionEl.textContent = REEL_CAPTIONS[state.reelIndex][state.lang];
+      }
+      renderDots();
+      scheduleReel();
+    }
+
+    function scheduleReel() {
+      clearTimeout(state.reelId);
+      if (state.reelPaused) return;
+      state.reelId = setTimeout(() => goToSlide(state.reelIndex + 1), REEL_DURATION_MS);
+    }
+
+    if (pauseBtn && heroEl) {
+      pauseBtn.addEventListener("click", () => {
+        state.reelPaused = !state.reelPaused;
+        heroEl.classList.toggle("paused", state.reelPaused);
+        pauseBtn.textContent = state.reelPaused
+          ? (state.lang === "ar" ? "تشغيل" : "PLAY")
+          : (state.lang === "ar" ? "إيقاف" : "PAUSE");
+        if (videoEl && videoEl.classList.contains("ready")) {
+          state.reelPaused ? videoEl.pause() : videoEl.play().catch(() => {});
+        }
+        if (state.reelPaused) {
+          clearTimeout(state.reelId);
+        } else {
+          scheduleReel();
+        }
+      });
+    }
+
+    renderDots();
+    scheduleReel();
   }
 
   function applyLanguage() {
@@ -403,17 +501,27 @@
     document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      el.textContent = t(key);
+      el.textContent = t(el.getAttribute("data-i18n"));
     });
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-      const key = el.getAttribute("data-i18n-placeholder");
-      el.placeholder = t(key);
+      el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
     });
 
     const langBtn = document.getElementById("langToggle");
     if (langBtn) langBtn.textContent = state.lang === "ar" ? "EN" : "AR";
+
+    const pauseBtn = document.getElementById("reelPauseBtn");
+    if (pauseBtn) {
+      pauseBtn.textContent = state.reelPaused
+        ? (state.lang === "ar" ? "تشغيل" : "PLAY")
+        : (state.lang === "ar" ? "إيقاف" : "PAUSE");
+    }
+
+    const captionEl = document.getElementById("reelCaption");
+    if (captionEl && REEL_CAPTIONS[state.reelIndex]) {
+      captionEl.textContent = REEL_CAPTIONS[state.reelIndex][state.lang];
+    }
 
     renderProducts();
     renderBrewGuide();
@@ -431,14 +539,14 @@
 
     grid.innerHTML = list
       .map((p) => {
-        const dots = Array.from({ length: 5 }, (_, i) => {
-          return `<span class="roast-dot ${i < p.roastLevel ? "filled" : ""}"></span>`;
+        const bars = Array.from({ length: 5 }, (_, i) => {
+          return `<span class="roast-bar ${i < p.roastLevel ? "on" : ""}"></span>`;
         }).join("");
 
-        const optionControls =
+        const selects =
           p.configurable === "bag"
             ? `
-              <div class="product-options">
+              <div class="product-selects">
                 <select id="grind-${p.id}" aria-label="Grind">
                   <option value="grindWhole">${t("grindWhole")}</option>
                   <option value="grindFilter">${t("grindFilter")}</option>
@@ -453,7 +561,7 @@
               </div>
             `
             : `
-              <div class="product-options">
+              <div class="product-selects single">
                 <select id="size-${p.id}" data-price-select="${p.id}" aria-label="Size">
                   <option value="1" data-label-key="sizeSingle">${t("sizeSingle")}</option>
                   <option value="1.25" data-label-key="sizeLarge">${t("sizeLarge")}</option>
@@ -463,22 +571,19 @@
 
         return `
           <article class="product-card" data-product-id="${p.id}">
-            <div class="product-img-wrap">
+            <div class="product-media">
               <img src="${p.image}" alt="${p.name[state.lang]}" loading="lazy" />
-              <span class="product-tag">${p.tag[state.lang]}</span>
             </div>
-            <div class="product-body">
-              <div class="product-meta">
-                <span class="product-origin">${p.origin}</span>
-                <span class="roast-dots" title="Roast ${p.roastLevel}/5">${dots}</span>
-              </div>
-              <h3 class="product-title">${p.name[state.lang]}</h3>
-              <p class="product-notes">${p.notes[state.lang]}</p>
-              ${optionControls}
-              <div class="product-footer">
-                <span class="product-price" id="price-${p.id}">${p.price} <small>${t("currency")}</small></span>
-                <button type="button" class="add-btn" data-add-id="${p.id}">${t("addToCart")}</button>
-              </div>
+            <div class="product-top-row">
+              <span class="product-origin">${p.origin}, ${p.process}</span>
+              <span class="roast-meter" title="Roast ${p.roastLevel}/5">${bars}</span>
+            </div>
+            <h3 class="product-title">${p.name[state.lang]}</h3>
+            <p class="product-notes">${p.notes[state.lang]}</p>
+            ${selects}
+            <div class="product-bottom">
+              <span class="product-price" id="price-${p.id}">${p.price} <small>${t("currency")}</small></span>
+              <button type="button" class="add-link" data-add-id="${p.id}">${t("addToCart")}</button>
             </div>
           </article>
         `;
@@ -514,30 +619,23 @@
       const weightEl = document.getElementById(`weight-${productId}`);
       grindKey = grindEl ? grindEl.value : "grindWhole";
       multiplier = weightEl ? Number(weightEl.value) : 1;
-      const selectedOpt = weightEl ? weightEl.options[weightEl.selectedIndex] : null;
-      optionKey = selectedOpt ? selectedOpt.getAttribute("data-label-key") : "weight250";
+      const opt = weightEl ? weightEl.options[weightEl.selectedIndex] : null;
+      optionKey = opt ? opt.getAttribute("data-label-key") : "weight250";
     } else {
       const sizeEl = document.getElementById(`size-${productId}`);
       multiplier = sizeEl ? Number(sizeEl.value) : 1;
-      const selectedOpt = sizeEl ? sizeEl.options[sizeEl.selectedIndex] : null;
-      optionKey = selectedOpt ? selectedOpt.getAttribute("data-label-key") : "sizeSingle";
+      const opt = sizeEl ? sizeEl.options[sizeEl.selectedIndex] : null;
+      optionKey = opt ? opt.getAttribute("data-label-key") : "sizeSingle";
     }
 
     const unitPrice = Math.round(prod.price * multiplier);
-    const cartKey = `${productId}_${optionKey}_${grindKey || "cup"}`;
-    const existing = state.cart.find((item) => item.key === cartKey);
+    const key = `${productId}_${optionKey}_${grindKey || "cup"}`;
+    const existing = state.cart.find((item) => item.key === key);
 
     if (existing) {
       existing.qty += 1;
     } else {
-      state.cart.push({
-        key: cartKey,
-        productId,
-        optionKey,
-        grindKey,
-        unitPrice,
-        qty: 1,
-      });
+      state.cart.push({ key, productId, optionKey, grindKey, unitPrice, qty: 1 });
     }
 
     saveStorage(STORAGE_KEYS.cart, state.cart);
@@ -552,8 +650,8 @@
     const shipText = document.getElementById("shippingText");
     const shipFill = document.getElementById("shippingFill");
 
-    const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
-    const subtotal = state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+    const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+    const subtotal = state.cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
 
     if (badge) badge.textContent = totalQty;
     if (subtotalEl) subtotalEl.textContent = `${subtotal} ${t("currency")}`;
@@ -561,16 +659,13 @@
     if (shipText && shipFill) {
       const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
       shipFill.style.width = `${pct}%`;
-      if (subtotal >= FREE_SHIPPING_THRESHOLD) {
-        shipText.textContent = t("shippingFree");
-      } else {
-        const diff = FREE_SHIPPING_THRESHOLD - subtotal;
-        shipText.textContent = t("shippingLeft").replace("{amount}", diff);
-      }
+      shipText.textContent =
+        subtotal >= FREE_SHIPPING_THRESHOLD
+          ? t("shippingFree")
+          : t("shippingLeft").replace("{amount}", FREE_SHIPPING_THRESHOLD - subtotal);
     }
 
     if (!itemsEl) return;
-
     if (state.cart.length === 0) {
       itemsEl.innerHTML = `<div class="cart-empty">${t("cartEmpty")}</div>`;
       return;
@@ -580,8 +675,9 @@
       .map((item) => {
         const prod = PRODUCTS.find((p) => p.id === item.productId);
         if (!prod) return "";
-        const metaParts = [t(item.optionKey)];
-        if (item.grindKey) metaParts.push(t(item.grindKey));
+        const meta = item.grindKey
+          ? `${t(item.optionKey)}, ${t(item.grindKey)}`
+          : t(item.optionKey);
 
         return `
           <div class="cart-item">
@@ -591,7 +687,7 @@
                 <h4>${prod.name[state.lang]}</h4>
                 <button type="button" class="remove-btn" data-remove="${item.key}">${t("remove")}</button>
               </div>
-              <div class="cart-item-meta">${metaParts.join(" · ")}</div>
+              <div class="cart-item-meta">${meta}</div>
               <div class="cart-item-bottom">
                 <div class="qty-mini">
                   <button type="button" data-qty-delta="-1" data-key="${item.key}" aria-label="Decrease">−</button>
@@ -608,8 +704,7 @@
 
     itemsEl.querySelectorAll("[data-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-remove");
-        state.cart = state.cart.filter((i) => i.key !== key);
+        state.cart = state.cart.filter((i) => i.key !== btn.getAttribute("data-remove"));
         saveStorage(STORAGE_KEYS.cart, state.cart);
         renderCart();
       });
@@ -618,13 +713,10 @@
     itemsEl.querySelectorAll("[data-qty-delta]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-key");
-        const delta = Number(btn.getAttribute("data-qty-delta"));
         const target = state.cart.find((i) => i.key === key);
         if (!target) return;
-        target.qty += delta;
-        if (target.qty <= 0) {
-          state.cart = state.cart.filter((i) => i.key !== key);
-        }
+        target.qty += Number(btn.getAttribute("data-qty-delta"));
+        if (target.qty <= 0) state.cart = state.cart.filter((i) => i.key !== key);
         saveStorage(STORAGE_KEYS.cart, state.cart);
         renderCart();
       });
@@ -640,18 +732,15 @@
     const mTemp = document.getElementById("metricTemp");
     const mRatio = document.getElementById("metricRatio");
     const timerDisplay = document.getElementById("timerDisplay");
+    const timerFill = document.getElementById("timerFill");
     const timerStart = document.getElementById("timerStartBtn");
 
     if (tabsEl) {
       tabsEl.innerHTML = Object.entries(BREW_METHODS)
-        .map(([key, m]) => {
-          return `
-            <button type="button" class="method-tab ${state.method === key ? "active" : ""}" data-method="${key}">
-              <strong>${m.name[state.lang]}</strong>
-              <span>${m.sub[state.lang]}</span>
-            </button>
-          `;
-        })
+        .map(
+          ([key, m]) =>
+            `<button type="button" class="method-tab ${state.method === key ? "active" : ""}" data-method="${key}">${m.name[state.lang]}</button>`
+        )
         .join("");
 
       tabsEl.querySelectorAll("[data-method]").forEach((btn) => {
@@ -672,6 +761,10 @@
     if (mRatio) mRatio.textContent = method.ratio;
     if (timerDisplay) timerDisplay.textContent = formatTime(state.timerRemaining);
     if (timerStart) timerStart.textContent = state.timerId ? t("timerPause") : t("timerStart");
+    if (timerFill) {
+      const done = ((method.seconds - state.timerRemaining) / method.seconds) * 100;
+      timerFill.style.width = `${Math.max(0, Math.min(100, done))}%`;
+    }
 
     if (stepsEl) {
       stepsEl.innerHTML = method.steps[state.lang]
@@ -679,7 +772,10 @@
           (step) => `
           <li class="brew-step">
             <span class="step-time">${step.t}</span>
-            <p><strong>${step.title} — </strong>${step.desc}</p>
+            <div>
+              <span class="step-title">${step.title}</span>
+              <p>${step.desc}</p>
+            </div>
           </li>
         `
         )
@@ -701,17 +797,19 @@
       return;
     }
 
-    if (state.timerRemaining <= 0) {
-      state.timerRemaining = BREW_METHODS[state.method].seconds;
-    }
+    const total = BREW_METHODS[state.method].seconds;
+    if (state.timerRemaining <= 0) state.timerRemaining = total;
 
     state.timerId = setInterval(() => {
       state.timerRemaining -= 1;
       const display = document.getElementById("timerDisplay");
+      const fill = document.getElementById("timerFill");
       if (display) display.textContent = formatTime(Math.max(0, state.timerRemaining));
+      if (fill) fill.style.width = `${Math.min(100, ((total - state.timerRemaining) / total) * 100)}%`;
+
       if (state.timerRemaining <= 0) {
         stopTimer();
-        showToast(state.lang === "ar" ? "القهوة جاهزة — بالهنا!" : "Brew complete — enjoy your cup!");
+        showToast(state.lang === "ar" ? "انتهى وقت التحضير. بالهنا" : "Brew complete. Enjoy your cup.");
         renderBrewGuide();
       }
     }, 1000);
@@ -728,25 +826,28 @@
   }
 
   function init() {
-    // Scroll header border
     const header = document.getElementById("siteHeader");
-    window.addEventListener("scroll", () => {
-      if (header) header.classList.toggle("scrolled", window.scrollY > 18);
-    });
+    const syncHeader = () => {
+      if (header) header.classList.toggle("scrolled", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    syncHeader();
 
-    // Mobile menu
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
-    if (menuToggle && navLinks) {
+    if (menuToggle && navLinks && header) {
       menuToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("open");
+        const open = navLinks.classList.toggle("open");
+        header.classList.toggle("menu-open", open);
       });
       navLinks.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => navLinks.classList.remove("open"));
+        a.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          header.classList.remove("menu-open");
+        });
       });
     }
 
-    // Language toggle
     const langBtn = document.getElementById("langToggle");
     if (langBtn) {
       langBtn.addEventListener("click", () => {
@@ -756,7 +857,6 @@
       });
     }
 
-    // Menu filters
     document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
@@ -766,23 +866,11 @@
       });
     });
 
-    // Brew stepper
     const cupsMinus = document.getElementById("cupsMinus");
     const cupsPlus = document.getElementById("cupsPlus");
-    if (cupsMinus) {
-      cupsMinus.addEventListener("click", () => {
-        state.cups = Math.max(1, state.cups - 1);
-        renderBrewGuide();
-      });
-    }
-    if (cupsPlus) {
-      cupsPlus.addEventListener("click", () => {
-        state.cups = Math.min(6, state.cups + 1);
-        renderBrewGuide();
-      });
-    }
+    if (cupsMinus) cupsMinus.addEventListener("click", () => { state.cups = Math.max(1, state.cups - 1); renderBrewGuide(); });
+    if (cupsPlus) cupsPlus.addEventListener("click", () => { state.cups = Math.min(6, state.cups + 1); renderBrewGuide(); });
 
-    // Timer controls
     const timerStartBtn = document.getElementById("timerStartBtn");
     const timerResetBtn = document.getElementById("timerResetBtn");
     if (timerStartBtn) timerStartBtn.addEventListener("click", toggleTimer);
@@ -794,7 +882,6 @@
       });
     }
 
-    // Cart drawer
     const cartOpenBtn = document.getElementById("cartOpenBtn");
     const cartCloseBtn = document.getElementById("cartCloseBtn");
     const backdrop = document.getElementById("drawerBackdrop");
@@ -805,7 +892,6 @@
       if (e.key === "Escape") setDrawerOpen(false);
     });
 
-    // Demo checkout
     const checkoutBtn = document.getElementById("checkoutBtn");
     if (checkoutBtn) {
       checkoutBtn.addEventListener("click", () => {
@@ -819,7 +905,6 @@
       });
     }
 
-    // Newsletter validation
     const form = document.getElementById("newsletterForm");
     const emailInput = document.getElementById("newsletterEmail");
     const msg = document.getElementById("newsletterMsg");
@@ -828,13 +913,14 @@
         e.preventDefault();
         const val = emailInput.value.trim();
         const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-        msg.className = "form-msg " + (ok ? "success" : "error");
+        msg.className = "form-msg " + (ok ? "ok" : "err");
         msg.textContent = ok ? t("newsSuccess") : t("newsError");
         if (ok) emailInput.value = "";
       });
     }
 
     applyLanguage();
+    initHeroReel();
   }
 
   if (document.readyState === "loading") {
