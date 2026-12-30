@@ -18,7 +18,7 @@
 
   const I18N = {
     ar: {
-      brandName: "بُنّة",
+      brandName: "بن",
       navMenu: "المحاصيل",
       navStory: "الحكاية",
       navBrew: "التحضير",
@@ -241,7 +241,7 @@
       image: "assets/espresso.jpg",
       origin: "House Blend",
       process: "9 Bar",
-      name: { ar: "دبل إسبريسو بُنّة", en: "Bunna Double Espresso" },
+      name: { ar: "دبل إسبريسو بن", en: "Bunna Double Espresso" },
       notes: { ar: "بندق محمص، شوكولاتة داكنة، قوام مخملي", en: "Toasted hazelnut, dark cocoa, syrupy body" },
       configurable: "cup",
     },
